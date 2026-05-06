@@ -1,0 +1,446 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Crash Analysis Report</title>
+  <style>
+    body {
+      margin: 0;
+      color: #111827;
+      background: #f8fafc;
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.5;
+    }
+    header {
+      background: #ffffff;
+      border-bottom: 1px solid #d1d5db;
+      padding: 28px max(24px, calc((100vw - 1120px) / 2));
+    }
+    main {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 24px;
+    }
+    section {
+      background: #ffffff;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+    h1, h2, h3 {
+      margin-top: 0;
+      line-height: 1.2;
+    }
+    h1 {
+      margin-bottom: 8px;
+      font-size: 30px;
+    }
+    h2 {
+      font-size: 21px;
+      border-bottom: 1px solid #e5e7eb;
+      padding-bottom: 8px;
+    }
+    p {
+      max-width: 920px;
+    }
+    .meta {
+      color: #4b5563;
+      margin: 0;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+    }
+    .metric {
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      padding: 14px;
+      background: #f9fafb;
+    }
+    .metric b {
+      display: block;
+      font-size: 24px;
+      margin-bottom: 4px;
+    }
+    .map-frame {
+      width: 100%;
+      height: 660px;
+      border: 1px solid #9ca3af;
+      border-radius: 8px;
+    }
+    .chart {
+      width: 100%;
+      max-width: 980px;
+      border: 1px solid #e5e7eb;
+      border-radius: 8px;
+      background: #ffffff;
+    }
+    .data-table {
+      border-collapse: collapse;
+      width: 100%;
+      margin: 10px 0 18px;
+      font-size: 14px;
+    }
+    .data-table th,
+    .data-table td {
+      border: 1px solid #d1d5db;
+      padding: 7px 9px;
+      text-align: left;
+      vertical-align: top;
+    }
+    .data-table th {
+      background: #f3f4f6;
+      font-weight: 700;
+    }
+    .note {
+      color: #4b5563;
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>High-Level Corridor Crash Analysis</h1>
+    <p class="meta">Crash dataset: filtered to 39.66652 to 39.67475 lat, -75.75439 to -75.75240 lon, point-based Shapefile, 2019-2024. Network screening uses frequency-based heatmap and 0.001-degree hotspot cells.</p>
+  </header>
+  <main>
+    <section>
+      <h2>Executive Summary</h2>
+      <div class="grid">
+        <div class="metric"><b>146</b>Total crashes</div>
+        <div class="metric"><b>29</b>Injury or fatal crashes</div>
+        <div class="metric"><b>3</b>Pedestrian crashes</div>
+        <div class="metric"><b>2</b>Bicycle crashes</div>
+      </div>
+      <p>The dataset contains 146 crash records over 2019-02-14 to 2024-12-02. Crashes are predominantly property-damage-only (117), with 29 injury crashes and 0 fatal crash. Because exposure data such as AADT and pedestrian/bicycle volumes were not provided, this report is a frequency-based network screening rather than a crash-rate or risk model.</p>
+    </section>
+
+    <section>
+      <h2>Maps</h2>
+      <p>The interactive map includes crash points colored by severity, crash type layers, weighted crash heatmap, hotspot grid, and separate pedestrian and bicycle layers. Use the layer control in the upper right to toggle map products.</p>
+      <iframe class="map-frame" src="maps/crash_interactive_map.html"></iframe>
+      <p class="note">Map layers: Weighted heatmap, all crashes clustered, injury/fatal crashes, pedestrian crashes, bicycle crashes, pedestrian/bicycle heatmap, severity layers, year layers, crash type layers, and hotspot grid.</p>
+    </section>
+
+    <section>
+      <h2>Network Screening</h2>
+      <p>Hotspot 1: near 39.674, -75.753, with 58 crashes and 22.4% injury/fatal crashes. The dominant pattern is front to rear, with primary factor &#x27;Driver inattention, distraction, or fatigue&#x27;. Hotspot 2: near 39.667, -75.753, with 28 crashes and 28.6% injury/fatal crashes. The dominant pattern is front to rear, with primary factor &#x27;Driver inattention, distraction, or fatigue&#x27;. Hotspot 3: near 39.673, -75.753, with 15 crashes and 6.7% injury/fatal crashes. The dominant pattern is front to rear, with primary factor &#x27;Driver inattention, distraction, or fatigue&#x27;.</p>
+      <h3>Table 4. Top Crash Hotspot Cells</h3>
+      <table border="1" class="dataframe data-table">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Rank</th>
+      <th>Center Latitude</th>
+      <th>Center Longitude</th>
+      <th>Count</th>
+      <th>Injury/Fatal Count</th>
+      <th>Injury/Fatal Rate</th>
+      <th>Pedestrian Count</th>
+      <th>Bicycle Count</th>
+      <th>Dominant Crash Type</th>
+      <th>Dominant Primary Factor</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>1</td>
+      <td>39.674</td>
+      <td>-75.753</td>
+      <td>58</td>
+      <td>13</td>
+      <td>22.4%</td>
+      <td>2</td>
+      <td>0</td>
+      <td>Front to rear</td>
+      <td>Driver inattention, distraction, or fatigue</td>
+    </tr>
+    <tr>
+      <td>2</td>
+      <td>39.667</td>
+      <td>-75.753</td>
+      <td>28</td>
+      <td>8</td>
+      <td>28.6%</td>
+      <td>0</td>
+      <td>2</td>
+      <td>Front to rear</td>
+      <td>Driver inattention, distraction, or fatigue</td>
+    </tr>
+    <tr>
+      <td>3</td>
+      <td>39.673</td>
+      <td>-75.753</td>
+      <td>15</td>
+      <td>1</td>
+      <td>6.7%</td>
+      <td>0</td>
+      <td>0</td>
+      <td>Front to rear</td>
+      <td>Driver inattention, distraction, or fatigue</td>
+    </tr>
+    <tr>
+      <td>4</td>
+      <td>39.672</td>
+      <td>-75.753</td>
+      <td>14</td>
+      <td>2</td>
+      <td>14.3%</td>
+      <td>0</td>
+      <td>0</td>
+      <td>Front to rear</td>
+      <td>Following too close</td>
+    </tr>
+    <tr>
+      <td>5</td>
+      <td>39.674</td>
+      <td>-75.754</td>
+      <td>13</td>
+      <td>4</td>
+      <td>30.8%</td>
+      <td>1</td>
+      <td>0</td>
+      <td>Front to rear</td>
+      <td>Driver inattention, distraction, or fatigue</td>
+    </tr>
+    <tr>
+      <td>6</td>
+      <td>39.675</td>
+      <td>-75.753</td>
+      <td>5</td>
+      <td>1</td>
+      <td>20.0%</td>
+      <td>0</td>
+      <td>0</td>
+      <td>Sideswipe, same direction</td>
+      <td>Improper passing</td>
+    </tr>
+    <tr>
+      <td>7</td>
+      <td>39.668</td>
+      <td>-75.753</td>
+      <td>4</td>
+      <td>0</td>
+      <td>0.0%</td>
+      <td>0</td>
+      <td>0</td>
+      <td>Front to rear</td>
+      <td>Driver inattention, distraction, or fatigue</td>
+    </tr>
+    <tr>
+      <td>8</td>
+      <td>39.670</td>
+      <td>-75.753</td>
+      <td>3</td>
+      <td>0</td>
+      <td>0.0%</td>
+      <td>0</td>
+      <td>0</td>
+      <td>Front to rear</td>
+      <td>Following too close</td>
+    </tr>
+    <tr>
+      <td>9</td>
+      <td>39.671</td>
+      <td>-75.753</td>
+      <td>3</td>
+      <td>0</td>
+      <td>0.0%</td>
+      <td>0</td>
+      <td>0</td>
+      <td>Front to rear</td>
+      <td>Following too close</td>
+    </tr>
+    <tr>
+      <td>10</td>
+      <td>39.672</td>
+      <td>-75.754</td>
+      <td>1</td>
+      <td>0</td>
+      <td>0.0%</td>
+      <td>0</td>
+      <td>0</td>
+      <td>Sideswipe, same direction</td>
+      <td>Improper backing</td>
+    </tr>
+    <tr>
+      <td>11</td>
+      <td>39.669</td>
+      <td>-75.753</td>
+      <td>1</td>
+      <td>0</td>
+      <td>0.0%</td>
+      <td>0</td>
+      <td>0</td>
+      <td>Front to rear</td>
+      <td>Following too close</td>
+    </tr>
+    <tr>
+      <td>12</td>
+      <td>39.674</td>
+      <td>-75.752</td>
+      <td>1</td>
+      <td>0</td>
+      <td>0.0%</td>
+      <td>0</td>
+      <td>0</td>
+      <td>Angle</td>
+      <td>Improper backing</td>
+    </tr>
+  </tbody>
+</table>
+    </section>
+
+    <section>
+      <h2>Crash Pattern Diagnosis</h2>
+      <p>The dominant crash types are Front to rear (81, 55.5%); Angle (25, 17.1%); Sideswipe, same direction (17, 11.6%). The peak hours are 15:00 (14), 18:00 (14), 16:00 (14), 17:00 (12), 08:00 (10), which points to recurring conflicts during afternoon traffic demand and queue formation. Most crashes occurred under routine conditions: roadway surface was commonly dry and lighting was commonly daylight, while the leading weather condition was clear.</p>
+      <h3>Table 1. Crash Type Distribution</h3>
+      <table border="1" class="dataframe data-table">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Crash Type</th>
+      <th>Count</th>
+      <th>Percent</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Front to rear</td>
+      <td>81</td>
+      <td>55.5%</td>
+    </tr>
+    <tr>
+      <td>Angle</td>
+      <td>25</td>
+      <td>17.1%</td>
+    </tr>
+    <tr>
+      <td>Sideswipe, same direction</td>
+      <td>17</td>
+      <td>11.6%</td>
+    </tr>
+    <tr>
+      <td>Not a collision between two vehicles</td>
+      <td>12</td>
+      <td>8.2%</td>
+    </tr>
+    <tr>
+      <td>Front to front</td>
+      <td>8</td>
+      <td>5.5%</td>
+    </tr>
+    <tr>
+      <td>Unknown</td>
+      <td>2</td>
+      <td>1.4%</td>
+    </tr>
+    <tr>
+      <td>Sideswipe, opposite direction</td>
+      <td>1</td>
+      <td>0.7%</td>
+    </tr>
+  </tbody>
+</table>
+      <img class="chart" src="charts/crash_type_distribution.png" alt="Crash type distribution chart">
+    </section>
+
+    <section>
+      <h2>Severity and Temporal Patterns</h2>
+      <h3>Table 2. Severity Distribution</h3>
+      <table border="1" class="dataframe data-table">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Severity</th>
+      <th>Count</th>
+      <th>Percent</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Property Damage Only</td>
+      <td>117</td>
+      <td>80.1%</td>
+    </tr>
+    <tr>
+      <td>Personal Injury Crash</td>
+      <td>29</td>
+      <td>19.9%</td>
+    </tr>
+  </tbody>
+</table>
+      <div class="grid">
+        <img class="chart" src="charts/severity_distribution.png" alt="Severity distribution chart">
+        <img class="chart" src="charts/time_of_day_distribution.png" alt="Time-of-day distribution chart">
+      </div>
+      <p><img class="chart" src="charts/annual_crash_trend.png" alt="Annual crash trend chart"></p>
+    </section>
+
+    <section>
+      <h2>Pedestrian and Bicycle Safety</h2>
+      <p>Pedestrian crashes total 3, with 2 injury/fatal outcomes (66.7%). Bicycle crashes total 2, with 1 injury/fatal outcomes (50.0%). These vulnerable-road-user crashes are a small share of total crashes, but their severity profile is much higher than the corridor average of 19.9%.</p>
+      <h3>Table 3. Pedestrian and Bicycle Crash Counts</h3>
+      <table border="1" class="dataframe data-table">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Category</th>
+      <th>Count</th>
+      <th>Percent</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Pedestrian involved</td>
+      <td>3</td>
+      <td>2.1%</td>
+    </tr>
+    <tr>
+      <td>Bicycle involved</td>
+      <td>2</td>
+      <td>1.4%</td>
+    </tr>
+    <tr>
+      <td>Pedestrian or bicycle involved</td>
+      <td>5</td>
+      <td>3.4%</td>
+    </tr>
+    <tr>
+      <td>Both pedestrian and bicycle flagged</td>
+      <td>0</td>
+      <td>0.0%</td>
+    </tr>
+  </tbody>
+</table>
+      <h3>Table 3B. Pedestrian or Bicycle Crash Type Distribution</h3>
+      <table border="1" class="dataframe data-table">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Crash Type</th>
+      <th>Count</th>
+      <th>Percent</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Not a collision between two vehicles</td>
+      <td>5</td>
+      <td>100.0%</td>
+    </tr>
+  </tbody>
+</table>
+    </section>
+
+    <section>
+      <h2>Contributing Factors</h2>
+      <p>The pattern is consistent with a corridor where operational conflicts are concentrated at intersection or access-point areas. Rear-end crashes typically indicate queuing, abrupt stops, short reaction time, following-too-close behavior, or signal progression issues. Angle crashes suggest turning and crossing conflicts, decision complexity, possible sight-distance limits, or traffic-control compliance issues. The elevated severity of pedestrian and bicycle crashes points to exposure at crossings or driveway conflict points, visibility limitations, speed choice, and limited physical separation from motor vehicles.</p>
+    </section>
+
+    <section>
+      <h2>Countermeasure Insight</h2>
+      <p>High-level countermeasure candidates include improved lighting and retroreflective signing, high-visibility crosswalks, pedestrian leading intervals where signals are present, protected or separated bicycle space, access-management review, lane-use and pavement-marking clarification, turn-lane storage review, signal timing/progression adjustments, protected turn phasing where angle crashes are concentrated, and speed-management treatments near pedestrian and bicycle conflict zones.</p>
+      <p class="note">These are high-level planning-level treatments. Selection should be refined with roadway inventory, traffic volumes, speeds, signal timing, field observations, and crash diagrams.</p>
+    </section>
+  </main>
+</body>
+</html>

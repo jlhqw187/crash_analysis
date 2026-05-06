@@ -1,0 +1,13 @@
+Rank,Center Latitude,Center Longitude,Count,Injury/Fatal Count,Injury/Fatal Rate,Pedestrian Count,Bicycle Count,Dominant Crash Type,Dominant Primary Factor
+1,39.674,-75.753,58,13,22.413793103448278,2,0,Front to rear,"Driver inattention, distraction, or fatigue"
+2,39.667,-75.753,28,8,28.57142857142857,0,2,Front to rear,"Driver inattention, distraction, or fatigue"
+3,39.673,-75.753,15,1,6.666666666666667,0,0,Front to rear,"Driver inattention, distraction, or fatigue"
+4,39.672,-75.753,14,2,14.285714285714285,0,0,Front to rear,Following too close
+5,39.674,-75.754,13,4,30.76923076923077,1,0,Front to rear,"Driver inattention, distraction, or fatigue"
+6,39.675,-75.753,5,1,20.0,0,0,"Sideswipe, same direction",Improper passing
+7,39.668,-75.753,4,0,0.0,0,0,Front to rear,"Driver inattention, distraction, or fatigue"
+8,39.67,-75.753,3,0,0.0,0,0,Front to rear,Following too close
+9,39.671,-75.753,3,0,0.0,0,0,Front to rear,Following too close
+10,39.672,-75.754,1,0,0.0,0,0,"Sideswipe, same direction",Improper backing
+11,39.669,-75.753,1,0,0.0,0,0,Front to rear,Following too close
+12,39.674,-75.752,1,0,0.0,0,0,Angle,Improper backing
